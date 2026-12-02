@@ -19,8 +19,8 @@ window.TRACKER_CONFIG = {
 
   // Who can sign in. Use your company domain, and/or list individual addresses.
   // Keep this in step with firestore.rules and the Worker's ALLOWED_EMAIL_DOMAINS / ALLOWED_EMAILS.
-  allowedDomains: ["yourcompany.com"],
-  allowedEmails: [],
+  allowedDomains: ["plansas.co"],
+  allowedEmails: [hello@plansas.co],
 
   // Your Cloudflare Worker address from step 6, e.g. "https://team-tracker-claude.yourname.workers.dev"
   claudeProxyUrl: "",
