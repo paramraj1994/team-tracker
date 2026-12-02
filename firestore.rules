@@ -8,8 +8,8 @@ service cloud.firestore {
       return request.auth != null
         && request.auth.token.email_verified == true
         && (
-          request.auth.token.email.matches('.*@yourcompany[.]com$')
-          || request.auth.token.email in ['someone@gmail.com']
+          request.auth.token.email.matches('.*@plansas[.]com$')
+          || request.auth.token.email in ['hello@plansas.co']
         );
     }
 
