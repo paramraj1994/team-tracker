@@ -1,0 +1,17 @@
+name = "team-tracker-claude"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+# Your GitHub Pages address (no trailing slash). Add more, comma-separated, e.g. a custom domain.
+ALLOWED_ORIGINS = "https://YOUR-GITHUB-USERNAME.github.io"
+# The Firebase project ID from config.js
+FIREBASE_PROJECT_ID = "your-firebase-project-id"
+# Who may use the accounting agents: company domain(s) and/or individual addresses, comma-separated.
+ALLOWED_EMAIL_DOMAINS = "yourcompany.com"
+ALLOWED_EMAILS = ""
+# Must include every model named in config.js → models
+ALLOWED_MODELS = "claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5"
+MAX_OUTPUT_TOKENS = "32000"
+
+# The Anthropic API key is a secret, set with:  npx wrangler secret put ANTHROPIC_API_KEY

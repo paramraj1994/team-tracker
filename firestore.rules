@@ -1,0 +1,27 @@
+rules_version = '2';
+// Only signed-in people from your company (or listed individually) can read or write anything.
+// Edit the domain and the email list below, then publish these rules in the Firebase console
+// (Firestore Database → Rules) — see README.md, step 4.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function member() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email.matches('.*@yourcompany[.]com$')
+          || request.auth.token.email in ['someone@gmail.com']
+        );
+    }
+
+    // Each person's profile (name and photo shown to colleagues): readable by members, writable only by its owner.
+    match /users/{uid} {
+      allow read: if member();
+      allow write: if member() && request.auth.uid == uid;
+    }
+
+    // Everything else (tasks, clients, saved statements, presence) is shared by the team.
+    match /{coll}/{rest=**} {
+      allow read, write: if member() && coll != 'users';
+    }
+  }
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Team Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="gate" class="gate">
+  <div class="gatebox">
+    <h1>Team Tracker</h1>
+    <p id="gateMsg">Loading…</p>
+    <button type="button" id="gateBtn" class="primary" hidden>Sign in with Google</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Team Tracker</h1>
+      <p class="sub">Tasks, client documents and accounts, shared with the team.</p>
+    </div>
+    <div class="actions">
+      <div id="here" class="here" hidden aria-label="People here now"></div>
+      <button type="button" id="drvBtn" hidden>Import from Google Drive</button>
+      <button type="button" id="mailAll" class="primary">Email update</button>
+    </div>
+  </div>
+  <div class="seg tabs" role="group" aria-label="Section"><button type="button" id="tTasks" aria-pressed="true">Tasks</button><button type="button" id="tAcct" aria-pressed="false">Accounting</button></div>
+  <p id="clBanner" class="cbanner" role="status" hidden></p>
+
+  <section class="dash" aria-label="Progress dashboard">
+    <div class="panel hero">
+      <div>
+        <div class="pct" id="pct">0<small>%</small></div>
+        <div class="pctlabel" id="pctLabel">of tasks done</div>
+      </div>
+      <div>
+        <div class="stack" id="stack" role="img" aria-label="Tasks by status"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="tiles" id="tiles"></div>
+      <div class="split">
+        <div><h3>Open work by owner</h3><div id="owners"></div></div>
+        <div><h3>Due in the next 7 days</h3><ul class="due-list" id="dueSoon"></ul></div>
+      </div>
+    </div>
+  </section>
+  <p id="status" class="status" role="status">Loading tasks…</p>
+
+  <section class="work" aria-label="Tasks">
+    <div class="add">
+      <input id="newTitle" placeholder="What needs doing?" aria-label="New task">
+      <input id="newOwner" placeholder="Owner" aria-label="Owner">
+      <input id="newDue" type="date" aria-label="Due date">
+      <select id="newPri" aria-label="Priority"><option>Medium</option><option>High</option><option>Low</option></select>
+      <button id="addBtn" class="primary" type="button" disabled>Add task</button>
+    </div>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" id="vBoard" aria-pressed="true">Board</button>
+        <button type="button" id="vList" aria-pressed="false">List</button>
+      </div>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search tasks" aria-label="Search tasks">
+        <select id="fOwner" aria-label="Filter by owner"><option value="">Everyone</option></select>
+        <select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option><option>To do</option><option>In progress</option><option>Blocked</option><option>Done</option><option value="__late">Overdue</option></select>
+      </div>
+    </div>
+    <div id="kanban" class="kanban"></div>
+    <div id="listWrap" class="tablewrap" hidden>
+      <table>
+        <thead><tr>
+          <th class="c-task">Task</th><th class="c-owner">Owner</th><th class="c-due"><button type="button" id="sortDue">Due ↕</button></th>
+          <th class="c-pri">Priority</th><th class="c-status">Status</th><th class="c-files">Attachments</th><th>Notes</th><th class="c-del"></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="empty" hidden>No tasks match. Add one above or clear the filters.</div>
+    </div>
+    <p class="hint">Drag cards between columns to change status. In the List view, attach files (saved to your Google Drive and shared with your company) or link files that are already in Drive.</p>
+    <input id="filePick" type="file" hidden>
+
+    <dialog id="drv" aria-labelledby="drvTitle">
+      <div class="dhead"><h2 id="drvTitle">Import from Google Drive</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+      <div class="dbody">
+        <div id="drvPick" class="dbody" style="padding:0">
+          <div class="srow"><input id="drvQ" type="search" placeholder="Search your Drive by file name" aria-label="Search Google Drive"><button type="button" id="drvGo" class="primary">Search</button></div>
+          <p class="dnote" id="drvNote"></p>
+          <ul id="drvList" class="dlist"></ul>
+        </div>
+        <div id="drvPrev" class="dbody" style="padding:0" hidden>
+          <p id="prevHead" style="margin:0;font-weight:600"></p>
+          <div class="prevwrap"><table class="prev"><thead><tr><th>Task</th><th>Owner</th><th>Due</th><th>Priority</th><th>Status</th></tr></thead><tbody id="prevRows"></tbody></table></div>
+          <p class="dnote">Columns are matched by heading (Task, Owner, Due, Priority, Status, Notes). Dates like 05/12/2026 are read day first. Tasks already in the tracker with the same name are skipped.</p>
+          <div class="dfoot"><button type="button" id="prevBack">Back</button><button type="button" id="prevGo" class="primary">Import</button></div>
+        </div>
+        <p id="drvStatus" class="status" role="status"></p>
+      </div>
+    </dialog>
+    <dialog id="mail" aria-labelledby="mailTitle">
+      <div class="dhead"><h2 id="mailTitle">Email</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+      <div class="dbody">
+        <p class="dnote" id="mFromNote"></p>
+        <label>To<input id="mTo" placeholder="name@company.com, another@company.com"></label>
+        <label>Bcc<input id="mBcc" placeholder="Optional: hidden recipients"></label>
+        <label>Subject<input id="mSub"></label>
+        <label>Message<textarea id="mBody" rows="12"></textarea></label>
+        <div class="dfoot"><button type="button" id="mCopy">Copy text</button><a id="mApp" class="btn" target="_blank" rel="noopener">Other mail app</a><a id="mGmail" class="btn" target="_blank" rel="noopener">Open in Gmail</a><button type="button" id="mSend" class="primary" hidden>Send now</button></div>
+        <p id="mStatus" class="status" role="status"></p>
+      </div>
+    </dialog>
+  </section>
+
+  <section id="acctView" class="acctv" aria-label="Accounting">
+    <div class="panel" id="clPanel">
+      <div class="txbar"><div><h2 style="margin:0">Client data for <span id="clMonth"></span></h2><p class="dnote" style="margin:2px 0 0">Clients share their documents in Google Drive by their due day each month. When you open this tab (with Google connected), the tracker checks each client’s Drive folder for new files and flags anyone who’s late, so you can send a reminder.</p></div><button type="button" id="clAll" class="primary" hidden>Remind all overdue</button></div>
+      <ul class="cllist" id="clList"></ul>
+      <p class="none" id="clEmpty">No clients yet. Add one below.</p>
+      <div class="clform acw">
+        <input id="clName" placeholder="Client name" aria-label="Client name">
+        <input id="clEmail" placeholder="Client email(s)" aria-label="Client email">
+        <input id="clLink" placeholder="Their Google Drive folder link" aria-label="Google Drive folder link">
+        <label class="inl" style="flex-direction:row;align-items:center;gap:6px;white-space:nowrap">Due by day<input id="clDay" type="number" min="1" max="28" value="5" style="width:64px" aria-label="Due day of the month"></label>
+        <button type="button" id="clAdd" class="primary">Add client</button>
+        <button type="button" id="clCancel" hidden>Cancel</button>
+      </div>
+      <p id="clStatus" class="status" role="status"></p>
+    </div>
+    <div class="panel">
+      <h2>Accounting agents</h2>
+      <p class="sub" style="margin-top:0">Turn a bank statement into an income statement, cash flow statement and balance sheet. Four agents work in turn, and you can correct their work before saving it for the team.</p>
+      <ol class="pipeline" id="pipe">
+        <li data-step="read"><b>1 · Reader</b><span>Pulls every transaction out of the statement</span><em></em></li>
+        <li data-step="cat"><b>2 · Bookkeeper</b><span>Puts each transaction in an account</span><em></em></li>
+        <li data-step="fs"><b>3 · Accountant</b><span>Builds the three statements</span><em></em></li>
+        <li data-step="rev"><b>4 · Reviewer</b><span>Checks the numbers and writes notes</span><em></em></li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>Add a bank statement</h2>
+      <div class="srcgrid">
+        <div class="srcbox"><h3>Upload</h3><p class="dnote">PDF (including scanned), Excel (.xlsx), CSV, or photos or screenshots of the pages.</p><input type="file" id="acFile" multiple accept=".csv,.txt,.tsv,.xlsx,.xls,.pdf,image/png,image/jpeg,image/webp" aria-label="Upload bank statement"></div>
+        <div class="srcbox"><h3>Google Drive link</h3><div class="srow"><input id="acLink" placeholder="https://drive.google.com/…" aria-label="Google Drive link"><button type="button" id="acLinkGo">Use</button></div><button type="button" id="acBrowse" class="linkish" hidden>Or pick from your Drive</button></div>
+        <div class="srcbox"><h3>Paste</h3><textarea id="acPaste" rows="3" placeholder="Copy the transactions from your statement and paste them here" aria-label="Paste statement text"></textarea></div>
+      </div>
+      <div id="acSrc" class="srclist" hidden></div>
+      <div class="acbar">
+        <label class="inl">Business name<input id="acBiz" placeholder="Optional, helps the Bookkeeper"></label>
+        <label class="inl">Currency<select id="acCur"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option><option>SGD</option><option>AUD</option><option>CAD</option></select></label>
+        <button type="button" id="acRun" class="primary">Prepare financial statements</button>
+        <button type="button" id="acStop" hidden>Stop</button>
+      </div>
+      <p id="acStatus" class="status" role="status"></p>
+    </div>
+    <div id="acOut" class="acctv" hidden>
+      <div class="panel fshead">
+        <div><h2 id="acTitle"></h2><p class="sub" id="acSub" style="margin:0"></p><p class="status err" id="acWarn" hidden></p></div>
+        <div class="dfoot"><button type="button" id="acReview" hidden>Re-run review</button><button type="button" id="acDl">Download CSV</button><button type="button" id="acEmail">Email</button><button type="button" id="acSave" class="primary acw">Save for the team</button></div>
+      </div>
+      <div class="fsgrid"><div class="panel" id="fsPL"></div><div class="panel" id="fsCF"></div><div class="panel" id="fsBS"></div></div>
+      <div class="panel"><h2>Reviewer’s notes</h2><div id="acNotes" class="notes"></div><p class="dnote" style="margin-top:10px">Prepared on a cash basis from bank transactions only. Unpaid invoices and bills, depreciation, stock and other accounts aren’t included, so have your accountant review these before relying on them.</p></div>
+      <div class="panel">
+        <div class="txbar"><h2 style="margin:0">Transactions</h2><div class="filters"><input id="acTxQ" type="search" placeholder="Search" aria-label="Search transactions"><select id="acTxF" aria-label="Filter by account"></select></div></div>
+        <p class="dnote" id="acTxCount" style="margin:0 0 8px"></p>
+        <div class="tablewrap"><table class="tx"><thead><tr><th>Date</th><th>Description</th><th style="text-align:right">Money in</th><th style="text-align:right">Money out</th><th>Account</th></tr></thead><tbody id="acTx"></tbody></table></div>
+        <button type="button" id="acMore" hidden style="margin-top:10px">Show more</button>
+      </div>
+    </div>
+    <div class="panel"><h2>Saved statements</h2><p class="none" id="acSavedEmpty">Nothing saved yet. Statements you save appear here for everyone on the tracker.</p><ul class="due-list saved" id="acSaved"></ul></div>
+  </section>
+</div>
+
+<script src="config.js"></script>
+<script type="module" src="js/platform.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>
