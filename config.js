@@ -6,12 +6,12 @@ window.TRACKER_CONFIG = {
 
   // Firebase console → Project settings → Your apps → Web app → "SDK setup and configuration" (Config)
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyC8YcUEkn-mw2jFK6_vTnQqFvDBtiZwN1Q",
+    authDomain: "team-tracker-da675.firebaseapp.com",
+    projectId: "team-tracker-da675",
+    storageBucket: "team-tracker-da675.firebasestorage.app",
+    messagingSenderId: "632953374678",
+    appId: "1:632953374678:web:067107ff4c352d231ac677"
   },
 
   // Google Cloud console → APIs & Services → Credentials → OAuth 2.0 Client IDs → "Web client" → Client ID
