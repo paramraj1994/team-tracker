@@ -15,7 +15,7 @@ window.TRACKER_CONFIG = {
   },
 
   // Google Cloud console → APIs & Services → Credentials → OAuth 2.0 Client IDs → "Web client" → Client ID
-  googleClientId: "",
+  googleClientId: "632953374678-7aaoqgoid246nockvrp3cpc5luq168fv.apps.googleusercontent.com",
 
   // Who can sign in. Use your company domain, and/or list individual addresses.
   // Keep this in step with firestore.rules and the Worker's ALLOWED_EMAIL_DOMAINS / ALLOWED_EMAILS.
